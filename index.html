@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educação Financeira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f0f0f0;
+            --text-color: #333;
+            --accent-color: #000;
+            --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 20px;
+
+    background-color: #fff;
+
+    box-shadow: var(--box-shadow);
+
+}.header-text {
+
+    flex: 1;
+
+    text-align: center;
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    color: var(--accent-color);
+
+}
+
+        .logo {
+            height: 40px;
+            margin-right: 15px;
+        }
+
+        .header-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .section {
+            background-color: #fff;
+            padding: 40px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: #666;
+}
+
+        .content-block {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .content-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .text-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .small-image {
+            width: 300px;
+            height: auto;
+        }
+
+        .centered-text {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .full-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .balance-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .balance-image {
+            width: 400px;
+            margin: 20px 0;
+        }
+
+        .balance-content {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .balance-item {
+            flex: 1;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .balance-item h3 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-top: 0;
+        }
+
+        .balance-item h4 {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .quiz-section {
+            padding: 40px;
+            margin-top: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .quiz-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--accent-color);
+        }
+
+        .quiz-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .quiz-question {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .quiz-question p {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .option-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .option-group:hover {
+            background-color: #e9e9e9;
+        }
+
+        .option-group input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto 0;
+            padding: 15px 20px;
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #555;
+        }
+
+        .results {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .correct {
+            color: green;
+            font-weight: 700;
+        }
+
+        .wrong {
+            color: red;
+            font-weight: 700;
+        }
+
+        .correct-answer-text {
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: var(--accent-color);
+            color: #fff;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .content-block, .content-block.reverse {
+                flex-direction: column;
+            }
+
+            .image-container, .text-content {
+                width: 100%;
+            }
+
+            .balance-content {
+                flex-direction: column;
+            }
+
+            .quiz-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="logo-xpe.png" alt="XPE Logo" class="logo">
+        <h1 class="header-text">EDUCAÇÃO FINANCEIRA SEM "MIMIMI"</h1>
+    </header> 
+
+    <div class="container">
+        
+        <div class="section">
+            <div class="content-block">
+                <div class="text-content">
+                    <h2 class="title">Educação Financeira</h2>
+                    <p class="subtitle">Aprenda de forma dinâmica e sem complicação!</p>
+
+                    <div class="container">
+                      
+                    </div>
+                    <h3>Dinheiro</h3>
+                    <p>Você deve estar pensando: "eu sei o que é dinheiro, todo mundo sabe". Mas você saberia explicar?</p>
+                    <p>Cada país tem seu próprio dinheiro, o que chamamos de "moeda", você provavelmente conhece o "Real", né? Essa é a moeda brasileira, assim como o "Dólar" é a moeda americana.</p>
+                    <p>O dinheiro é uma ferramenta criada para usar na troca de coisas, seja troca de objetos por dinheiro, até mesmo força de trabalho, ou seja, você troca seu trabalho por dinheiro, e é assim que funciona o salário.</p>
+                    <p>Mas já parou pra pensar que, na verdade, isso tudo se trata de confiança?</p>
+                    <p>Você confia que sua nota de 5 reais vale um sorvete, assim como confia que 1 hora do seu trabalho na empresa vale uma nota de R$100, ou R$200,00, etc.</p>
+                    <p>Existem casos onde as pessoas pararam de confiar na moeda de seu país? Sim! Na Argentina as pessoas pararam de confiar no "peso" e passaram a usar dólar, não oficialmente, como sua moeda de troca, mas por que?</p>
+                </div>
+                <div class="image-container">
+                    <img src="dinheiro.png" alt="Dinheiro">
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="content-block reverse">
+                <div class="text-content">
+                    <h3>Inflação</h3>
+                    <p>Chegou a hora de aprender sobre inflação, e como ela nos afeta diariamente</p>
+                    <p>A inflação é o nome dado ao aumento dos preços com o passar do tempo, é algo natural da economia. Sabe aquele lanche da cantina que custava R$10,00 e passou a ser R$12,00 ou mais? Então, isso se chama inflação.</p>
+                    <p>Isso significa que o dinheiro perde seu valor, ou seja, você compra menos itens com o mesmo dinheiro. Existe uma variável muito importante para saber se a inflação está alta, ou não: o tempo. Se uma caneta custava R$1,00 há 10 anos, e hoje ela custa R$2,00, significa que dobrou o preço em um longo período de tempo e a inflação foi baixa, mas se fosse em um tempo de 2 meses, a inflação foi alta!</p>
+                    <p>Respondendo a pergunta feita no último tópico, a Argentina possuía uma superinflação, onde os preços subiam subitamente, e sua moeda era cada dia mais desvalorizada, então a população perdeu a confiança no Peso, e passou usar uma moeda mais estável, mais confiável, o dólar.</p>
+                </div>
+                <div class="image-container">
+                    <img src="inflacao.png" alt="Inflação">
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="content-block">
+                <div class="text-content">
+                    <h3>Oferta e Demanda</h3>
+                    <p>É tudo aquilo que é oferecido no mercado, produtos, serviços, mão de obra... Você oferece seu trabalho na empresa, e em troca você recebe dinheiro por isso</p>
+                    <p>É tudo aquilo que é "pedido" no mercado, produtos, serviços, mão de obra... A empresa solicita mão de obra na empresa, e em troca oferece um salário</p>
+                    <p>A oferta e a demanda existem simultaneamente, nunca um sem o outro! Como fogueira e brasa.</p>
+                    <p>Agora que você sabe o que é cada um deles, vamos aprender como o preço das coisas reagem:</p>
+                </div>
+                <div class="image-container">
+                    <img src="oferta-demanda.png" alt="Oferta e Demanda">
+                </div>
+            </div>
+
+            <hr>
+            
+            <div class="balance-container">
+                <div class="balance-content">
+                    <div class="balance-item">
+                        <h3>Alta Demanda + Baixa oferta:</h3>
+                        <h4>Preço sobe!</h4>
+                        <p>Acontece porque muitas pessoas querem, e tem pouco disponível. Igual aquele tênis edição limitada, sabe? Existem poucos e o preço acaba sendo maior que um tênis comum</p>
+                    </div>
+                    <div class="balance-item">
+                        <h3>Baixa demanda + Alta oferta:</h3>
+                        <h4>Preço desce!</h4>
+                        <p>Acontece porque tem muito disponível, e poucas pessoas querem. Igual tênis fora de moda, que não vendeu muito. Existem muitos e ninguém mais quer, e aí o preço cai</p>
+                    </div>
+                </div>
+                <img src="balanca.png" alt="Setas para cima e para baixo" class="balance-image">
+            </div>
+
+            <hr>
+
+            <div class="content-block">
+                <div class="text-content">
+                    <h3>Importância de poupar e pensar no futuro</h3>
+                    <p>Você já pensou no que quer fazer daqui a alguns anos? Comprar um celular novo, fazer uma viagem, ter um carro, ou até morar sozinho? Tudo isso exige uma coisa: dinheiro. E é aí que entra a importância de poupar.</p>
+                    <p>Poupar é guardar uma parte do que você ganha ou recebe, em vez de gastar tudo de uma vez. Parece chato, né? Mas na verdade, é uma forma de cuidar de você mesmo no futuro. Quando você poupa, está dizendo: "Eu me importo com o que vem pela frente."</p>
+                    <p>Imagina que você quer comprar algo caro, como um notebook. Se você guardar um pouco por mês, vai chegar lá sem precisar pedir dinheiro emprestado ou depender de alguém. Além disso, poupar te dá liberdade: você pode escolher, planejar e realizar seus sonhos sem ficar preso a dívidas ou preocupações.</p>
+                    <p>Então, da próxima vez que receber dinheiro, pense: "Preciso gastar tudo agora ou posso guardar um pouco para algo melhor?". Seu futuro vai te agradecer.</p>
+                </div>
+                <div class="image-container">
+                    <img src="cofrinho.png" alt="Cofrinho de moeda">
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="content-block reverse">
+                <div class="text-content">
+                    <h3>Não existe almoço grátis</h3>
+                    <p>Um fundamento simples, porém muito importante de se aprender, não só para a economia, mas para sua vida, é que não existe almoço grátis. "Ah, mas uma vez comi e não paguei!". Ok, você não pagou, então foi grátis, mas para você! O restaurante ainda teve seu prejuízo ao comprar os insumos, como o feijão, arroz e a carne, logo, o restaurante pagou seu almoço!</p>
+                    <p>Isso é importante de se recordar sempre: "alguém paga a conta"! Então desconfie de coisas "gratuitas" na internet, quando você não paga por algo, o produto pode ser você, como funciona no Instagram, você procura o perfil de uma pizzaria, e logo aparecem anúncios de pizzas pra você! Seus dados estão sendo vendidos.</p>
+                </div>
+                <div class="image-container">
+                    <img src="almoco-gratis.png" alt="Prato com X">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="quiz-section">
+            <h2 class="quiz-title">Quiz</h2>
+            <form id="quiz-form" onsubmit="event.preventDefault(); submitQuiz();">
+                <div class="quiz-form">
+                    <div class="quiz-question">
+                        <p>Qual fenômeno melhor explica a inflação?</p>
+                        <div class="option-group">
+                            <input type="radio" id="q1-a" name="q1" value="Oferta e demanda">
+                            <label for="q1-a">Oferta e demanda</label>
+                        </div>
+                        <div class="option-group">
+                            <input type="radio" id="q1-b" name="q1" value="Gastos do governo">
+                            <label for="q1-b">Gastos do governo</label>
+                        </div>
+                        <div class="option-group">
+                            <input type="radio" id="q1-c" name="q1" value="Confiança no dinheiro">
+                            <label for="q1-c">Confiança no dinheiro</label>
+                        </div>
+                        <div id="q1-result" class="correct-answer-text"></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p>Qual a melhor maneira de adquirir um bem?</p>
+                        <div class="option-group">
+                            <input type="radio" id="q2-a" name="q2" value="Poupar e comprar">
+                            <label for="q2-a">Poupar e comprar</label>
+                        </div>
+                        <div class="option-group">
+                            <input type="radio" id="q2-b" name="q2" value="Pedir emprestado">
+                            <label for="q2-b">Pedir emprestado</label>
+                        </div>
+                        <div class="option-group">
+                            <input type="radio" id="q2-c" name="q2" value="Financiar">
+                            <label for="q2-c">Financiar</label>
+                        </div>
+                        <div id="q2-result" class="correct-answer-text"></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>Qual fenômeno melhor explica os altos preços dos ingressos de shows de cantores famosos?</p>
+                        <div class="option-group">
+                            <input type="radio" id="q3-a" name="q3" value="Alta Oferta">
+                            <label for="q3-a">Alta Oferta</label>
+                        </div>
+                        <div class="option-group">
+                            <input type="radio" id="q3-b" name="q3" value="Alta Demanda">
+                            <label for="q3-b">Alta Demanda</label>
+                        </div>
+                        <div id="q3-result" class="correct-answer-text"></div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Enviar</button>
+            </form>
+            <div id="quiz-results" class="results"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Feito por Eduardo Augusto Marinoso de Souza | Projeto de Educação Financeira para Jovens: Construindo Jovens para o Futuro</p>
+    </footer>
+
+    <script>
+        function submitQuiz() {
+            const answers = {
+                q1: "Oferta e demanda",
+                q2: "Poupar e comprar",
+                q3: "Alta Demanda"
+            };
+
+            const form = document.getElementById('quiz-form');
+            const userAnswers = {
+                q1: form.elements['q1'].value,
+                q2: form.elements['q2'].value,
+                q3: form.elements['q3'].value
+            };
+
+            let correctCount = 0;
+            const resultElement = document.getElementById('quiz-results');
+
+            // Resetting previous results
+            resultElement.innerHTML = '';
+            document.querySelectorAll('.correct-answer-text').forEach(el => el.textContent = '');
+
+            for (const question in answers) {
+                const userAnswer = userAnswers[question];
+                const correctAnswer = answers[question];
+                const resultTextElement = document.getElementById(`${question}-result`);
+
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    resultTextElement.innerHTML = `<span class="correct">Resposta correta!</span>`;
+                } else {
+                    resultTextElement.innerHTML = `<span class="wrong">Resposta incorreta. A resposta correta é: ${correctAnswer}</span>`;
+                }
+            }
+
+            resultElement.textContent = `Você acertou ${correctCount} de ${Object.keys(answers).length} perguntas.`;
+        }
+    </script>
+
+</body>
+</html>
